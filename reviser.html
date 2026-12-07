@@ -134,6 +134,13 @@
   .serietabs .stab small{font-size:12px;font-weight:700;opacity:.8;}
   .serietabs .stab.on{background:var(--cc,#1B6577);color:#fff;}
   .serietabs .stab.bilan{--cc:#e8590c;background:linear-gradient(135deg,#fff3e6,#fff);border-width:3px;flex-basis:100%;}.serietabs .stab.bilan.on{background:#e8590c;color:#fff;}
+  .bpick-intro{font-size:14px;color:#555;margin:0 0 10px}
+  .bpick{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 18px;margin:0 0 14px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--bc),color-mix(in srgb,var(--bc) 70%,#000));box-shadow:0 6px 18px color-mix(in srgb,var(--bc) 35%,transparent);font-family:inherit}
+  .bpick .bp-top{display:flex;justify-content:space-between;align-items:center}.bpick .bp-top b{font-family:'Outfit',sans-serif;font-size:21px}.bpick .bp-arrow{font-size:22px;font-weight:800}
+  .bpick .bp-desc{font-size:13.5px;line-height:1.4;opacity:.95}.bpick .bp-stat{font-size:12.5px;font-weight:700;opacity:.9}
+  .bpick .bp-bar{display:flex;height:7px;border-radius:5px;background:rgba(255,255,255,.3);overflow:hidden}.bpick .bp-bar i{background:#fff}.bpick .bp-bar i.ko{background:#3a0000}
+  .bback{border:0;background:none;color:#555;font-weight:700;font-size:14px;padding:4px 0;margin:0 0 8px;cursor:pointer;font-family:inherit}
+  .bhead{background:linear-gradient(135deg,var(--bc),color-mix(in srgb,var(--bc) 70%,#000));color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 12px}.bhead b{font-family:'Outfit',sans-serif;font-size:19px}
   .bilaninfo{border:2px solid #e8590c;background:#fff7e6;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14px;line-height:1.45}.bilaninfo b.t{color:#e8590c;font-family:'Outfit',sans-serif;font-size:16px}.bilaninfo .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bilaninfo .chs span{background:#fff;border:1px solid #f0b48a;border-radius:10px;padding:2px 8px;font-size:12.5px;font-weight:700;color:#9a3d06}
   .qtools{background:var(--night);color:#fff;border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;}
   .progress{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.8);flex-wrap:wrap;}
@@ -3036,8 +3043,7 @@ CONTENU["chimie"] = {
                { id:"ald", label:"Aldéhydes et cétones", code:"FC13" },
                { id:"blanc", label:"QCM Blanc", code:"Tous chapitres" },
                { id:"annale", label:"Annales", code:"2018 → 2026 · questions clones · entraînement" },
-               { id:"bilan", label:"★ Série bilan", code:"22 questions · 14 annales + 8 nouvelles · 12 chapitres", color:"#B8860B", num:"Entraînement bilan" },
-               { id:"bilan2", label:"★ Série bilan 2", code:"24 questions · 15 annales + 9 nouvelles · toutes les familles, hors recueil compris", color:"#7B3FA0", num:"Entraînement bilan 2" } ],
+               { id:"bilan", label:"★ Séries bilan", code:"2 séries · 47 questions · série 1 (12 fiches) et série 2 (toutes les familles)", color:"#B8860B", num:"Entraînement bilan" } ],
   herve: [
     { titre:"Explications en dessins", desc:"Tous les dessins faits pendant les séances, rangés par phrase (49 pages).", chap:"alc",
       fichier: DOSSIER_ALC + "Chimie_Alcenes_Alcynes_Explications_en_dessins.pdf" },
@@ -3173,16 +3179,16 @@ CONTENU["chimie"] = {
       fichier: DOSSIER_ANNALE + "Exercice d'entrainement/Entrainement_QRM_Claisen_5_questions.pdf" },
     { titre:"Entraînement p.28 · Alcène", desc:"Un alcène et 5 traitements : questions inventées sur le modèle des annales, corrigé détaillé. Aussi en QCM interactifs (onglet QCM, série « p.28 · Alcène »).", chap:"annale", cat:"cibler",
       fichier: DOSSIER_ANNALE + "Exercice d'entrainement/Entrainement_QRM_Alcene_5_traitements_5_questions.pdf" },
-    { titre:"★ Série bilan 2 · 24 questions (toutes les familles), avec corrigé", desc:"Une question par famille, y compris les familles hors recueil (effets, Dieckmann, Diels-Alder, ozonolyse + cétolisation, stéréo, QCS, SE en série, question isolée). 15 annales (📜) et 9 nouvelles (✨). Corrigé à partir de la page 13. Aussi en QCM interactifs (tuile « ★ Série bilan 2 »).", chap:["annale","bilan2"], cat:"cibler",
-      fichier: DOSSIER_ANNALE + "Exercice d'entrainement/Entrainement_serie_bilan2_24_questions_avec_corrige.pdf" },
-    { titre:"★ Série bilan · 22 questions (12 chapitres), avec corrigé", desc:"14 questions d’annales (📜) et 8 questions nouvelles sur le même modèle (✨), mélangées, sans indication de chapitre. Chapitres : p.1 Benzène, p.2-3 Malonique, p.4-5 Acidité, p.6 Halogénure + NaOH, p.9-11 Robinson, p.12-13 Cétolisation, p.14 Alcyne, p.15-16 Wittig, p.17 Carte d’identité, p.24-26 Quels réactifs ?, p.27 Claisen, p.28 Alcène. Corrigé à partir de la page 12 (chapitre, origine, correction item par item, tips réflexes). Aussi en QCM interactifs (tuile « ★ Série bilan »).", chap:["annale","bilan"], cat:"cibler",
+    { titre:"★ Série bilan 2 · 25 questions (toutes les familles), avec corrigé", desc:"Une question par famille, y compris les familles hors recueil (effets, Dieckmann, Diels-Alder, ozonolyse + cétolisation, stéréo, QCS, SE en série, question isolée). 15 annales (📜) et 10 nouvelles (✨). Corrigé à partir de la page 13. Aussi en QCM interactifs (tuile « ★ Séries bilan », onglet Série 2).", chap:["annale","bilan"], cat:"cibler",
+      fichier: DOSSIER_ANNALE + "Exercice d'entrainement/Entrainement_serie_bilan2_25_questions_avec_corrige.pdf" },
+    { titre:"★ Série bilan · 22 questions (12 chapitres), avec corrigé", desc:"14 questions d’annales (📜) et 8 questions nouvelles sur le même modèle (✨), mélangées, sans indication de chapitre. Chapitres : p.1 Benzène, p.2-3 Malonique, p.4-5 Acidité, p.6 Halogénure + NaOH, p.9-11 Robinson, p.12-13 Cétolisation, p.14 Alcyne, p.15-16 Wittig, p.17 Carte d’identité, p.24-26 Quels réactifs ?, p.27 Claisen, p.28 Alcène. Corrigé à partir de la page 12 (chapitre, origine, correction item par item, tips réflexes). Aussi en QCM interactifs (tuile « ★ Séries bilan », onglet Série 1).", chap:["annale","bilan"], cat:"cibler",
       fichier: DOSSIER_ANNALE + "Exercice d'entrainement/Entrainement_serie_mixte_22_questions_avec_corrige.pdf" },
     { titre:"Recueil des questions clones", desc:"Les 16 questions qui reviennent chaque année (2018-2026) : énoncés d'origine côte à côte, ce qui change et ce qui ne change jamais. Sans les réponses, pour s'entraîner. 28 pages.", chap:"annale", cat:"cibler",
       fichier: DOSSIER_ANNALE + "Questions_clones_recueil.pdf" },
     { titre:"Corrigé du recueil des questions clones", desc:"Pour chaque question : l'énoncé et ses items, la réponse officielle et la correction détaillée Médisup item par item, le réflexe de chaque type. 150 pages.", chap:"annale", cat:"cibler",
       fichier: DOSSIER_ANNALE + "Corrige_recueil_questions_clones.pdf" },
   ],
-  serieNoms: {"bilan-13":"★ Série bilan · 22 questions","bilan2-14":"★ Série bilan 2 · 24 questions","annale-12":"p.1 · Benzène","annale-11":"p.2-3 · Malonique","annale-10":"p.6 · Halogénure","annale-9":"p.9-11 · Robinson","annale-8":"p.12-13 · Cétolisation","annale-7":"p.14 · Alcyne","annale-6":"p.15-16 · Wittig","annale-5":"p.17 · Carte d’identité","annale-4":"p.21-23 · Enchaînements","annale-3":"p.24-26 · Quels réactifs ?","annale-2":"p.27 · Claisen","annale-1":"p.28 · Alcène"},
+  serieNoms: {"bilan-13":"★ Série 1 · 22 questions","bilan-14":"★ Série 2 · 25 questions","annale-12":"p.1 · Benzène","annale-11":"p.2-3 · Malonique","annale-10":"p.6 · Halogénure","annale-9":"p.9-11 · Robinson","annale-8":"p.12-13 · Cétolisation","annale-7":"p.14 · Alcyne","annale-6":"p.15-16 · Wittig","annale-5":"p.17 · Carte d’identité","annale-4":"p.21-23 · Enchaînements","annale-3":"p.24-26 · Quels réactifs ?","annale-2":"p.27 · Claisen","annale-1":"p.28 · Alcène"},
   qcm: [
 {
 "id": "bil2-1",
@@ -3212,7 +3218,7 @@ CONTENU["chimie"] = {
 "Faux. La C=C est loin de l’O, rien n’est conjugué : pas de forme mésomère."
 ],
 "pieges": "⚡ QRU de la Q7 : l’item R/S est presque toujours le bon, fais le geste en premier. ⚡ Un bout de la C=C porte 2 CH₃ → ni Z ni E. ⚡ OH seul = alcool, jamais éther.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 1,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.17 · Carte d’identité (Q7, en QRU)<br><b>Origine :</b> Annale 2025 · Q7</div>"
 },
@@ -3244,7 +3250,7 @@ CONTENU["chimie"] = {
 "Faux. Au moment de la chloration, le cycle porte le C=O (attracteur, méta-orienteur) : le Cl va en méta. Bonne réponse : 1-chloro-3-éthylbenzène."
 ],
 "pieges": "⚡ Regarde le groupe présent au moment de la 2ᵉ substitution : ici le C=O, donc méta, même si l’éthyle final est donneur. ⚡ Acylation (RCOCl) ≠ alkylation (R–X). ⚡ Zn/Hg/HCl ou NH₂NH₂/OH⁻ : C=O → CH₂, une réduction.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 2,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Substitutions électrophiles en série (pas de fiche, proche de p.01)<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2019 · Q15 (chlorure d’acétyle, Cl₂/AlCl₃ et Zn/Hg/HCl à la place)</div>"
 },
@@ -3276,7 +3282,7 @@ CONTENU["chimie"] = {
 "Faux. I = R du bromure + CH₂ + COOH. R = CH₂–CH(CH₃)–CH₂–C(CH₃)₃, donc I = HOOC–CH₂–CH₂–CH(CH₃)–CH₂–C(CH₃)₃ (acide 4,6,6-triméthylheptanoïque). Le dessin E (acide 5,5-diméthylhexanoïque) a perdu une partie de la chaîne et sa ramification."
 ],
 "pieges": "⚡ Produit final = R du bromure + CH₂ + COOH : recopie le R entier, ramifications comprises. ⚡ Avant NaOH : 2 esters ; après H₃O⁺ chauffage : 1 COOH + CO₂.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 3,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.02-03 · Synthèse malonique<br><b>Origine :</b> Annale 2025 · Q20</div>"
 },
@@ -3309,7 +3315,7 @@ CONTENU["chimie"] = {
 "Faux. L’hydroboration met le OH sur le C le moins substitué de la C=C (le CH du cycle, voisin du C qui porte le CH₃). La cétone se forme donc juste à côté du C qui porte le CH₃, pas à l’opposé comme dans J."
 ],
 "pieges": "⚡ Déshydratation : élimine les voisins sans H, puis prends celui qui a le moins de H. ⚡ BH₃ puis H₂O₂ : OH sur le C le moins substitué (anti-Markovnikov). ⚡ KMnO₄ concentré chaud : alcool primaire → COOH, alcool tertiaire → rien.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 4,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.28 · Alcène et 5 traitements<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2024 · Q13 (cycle à 5 au lieu du cycle à 6)</div>"
 },
@@ -3341,7 +3347,7 @@ CONTENU["chimie"] = {
 "Faux. Les groupes alkyles donneurs stabilisent le C⁺ : plus il en porte, plus il est stable. Bonne réponse : tertiaire > secondaire > primaire."
 ],
 "pieges": "⚡ −I : tout atome plus électronégatif que C (O, N, halogènes) ; +I : les alkyles. ⚡ +M : un doublet collé à une C=C ou un cycle (OH, NH₂, halogène) ; −M : C=O, NO₂, CN, COOH. ⚡ Carbocation : tertiaire > secondaire > primaire.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 5,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Effets inductifs et mésomères (pas de fiche)<br><b>Origine :</b> Annale 2026 · Q8</div>"
 },
@@ -3373,7 +3379,7 @@ CONTENU["chimie"] = {
 "Vrai. Le C du OH porte 2 CH₃ et le C de la C=C : H₂SO₄ concentré et chauffage forment une C=C vers un CH₃ (=CH₂), conjuguée à la C=C Z qui est conservée."
 ],
 "pieges": "⚡ Alcyne + NaNH₂ → alcynure (anion), jamais alcynium. ⚡ Alcynure + C=O → addition nucléophile. ⚡ Lindlar → Z, et la C=C Z reste Z ensuite.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 6,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.14 · Chaîne sur un alcyne<br><b>Origine :</b> Annale 2026 · Q12</div>"
 },
@@ -3405,7 +3411,7 @@ CONTENU["chimie"] = {
 "Faux. G et I sont inversés : le NO₂ attracteur rend I plus acide que G."
 ],
 "pieges": "⚡ Croissant : alcools d’abord (tertiaire, puis primaire), phénols à la fin. ⚡ Un attracteur (Cl, NO₂) rend plus acide, un donneur (CH₃) moins acide. ⚡ Lis bien : croissant ou décroissant.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 7,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.04-05 · Classement par acidité<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2025 · Q9 (les 5 molécules changées)</div>"
 },
@@ -3437,7 +3443,7 @@ CONTENU["chimie"] = {
 "Vrai. Le cycle se ferme sur le C qui a donné le carbanion ; la C=C de la crotonisation est conjuguée au nouveau C=O : c’est le dessin E."
 ],
 "pieges": "⚡ C α sans H (spiro, 2 CH₃) → éliminé d’office. ⚡ Une flèche de mécanisme part toujours du carbanion (du ⊖), jamais du C=O qui est attaqué.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 8,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.09-11 · Annélation de Robinson<br><b>Origine :</b> Annale 2024 · Q22</div>"
 },
@@ -3469,7 +3475,7 @@ CONTENU["chimie"] = {
 "Vrai. C(=O)–OH : acide carboxylique."
 ],
 "pieges": "⚡ Égalité entre deux CH₂ : regarde le rang suivant (COOH bat CH(CH₃)₂). ⚡ NH₂ sur un C sp³ → pas d’effet M. ⚡ Amide ? Regarde le voisin du N.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 9,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.17 · Carte d’identité (Q6)<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2025 · Q6 (prégabaline au lieu de la vigabatrine)</div>"
 },
@@ -3501,7 +3507,7 @@ CONTENU["chimie"] = {
 "Faux. Le Cl de l’étape 2 n’est pas dans G, et CH₂=CHBr ne fixe pas de vinyle sur un cycle."
 ],
 "pieges": "⚡ 3 groupes en méta les uns des autres → le premier posé doit être attracteur (NO₂ ou C=O). ⚡ CH₃CH₂CH₂Br + acide de Lewis → isopropyle. ⚡ C=O → vinyle : NaBH₄ puis H₂SO₄ concentré chauffage ; LiAlH₄ détruit un NO₂.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 10,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.24-26 · Quels réactifs ? (synthèse aromatique, branche Benzène)<br><b>Origine :</b> Annale 2024 · Q11 (complément)</div>"
 },
@@ -3533,7 +3539,7 @@ CONTENU["chimie"] = {
 "Faux. SOCl₂ remplace le OH par un Cl : on obtient un chloroalcane, pas F qui est un bromoalcane."
 ],
 "pieges": "⚡ Un seul produit G (+ NaBr) → SN2 → inversion, un seul énantiomère, dévie la lumière. ⚡ SOCl₂ → Cl ; PBr₃ → Br.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 11,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.06 · Halogénure + NaOH<br><b>Origine :</b> Annale 2024 · Q10</div>"
 },
@@ -3565,7 +3571,7 @@ CONTENU["chimie"] = {
 "Faux. LiAlH₄ réduit l’ester en alcool primaire (CH₂OH), il ne donne jamais d’acide. Bonne réponse : H présente une fonction alcool."
 ],
 "pieges": "⚡ Ph₃P⁺ → Wittig ; (EtO)₂P(O) → Horner-Emmons. ⚡ Ylure : base, jamais acide. ⚡ LiAlH₄ : ester → CH₂OH, nitrile → CH₂NH₂.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 12,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.15-16 · Wittig<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2025 · Q19 (3-méthylbutanal et ylure à ester)</div>"
 },
@@ -3597,7 +3603,7 @@ CONTENU["chimie"] = {
 "Vrai. G = CH₃–CH(OH)–CH₂–COOEt : le C du OH porte H, OH, CH₃ et CH₂COOEt, c’est un C*."
 ],
 "pieges": "⚡ 2 esters + base → β-cétoester (Claisen) ; dans un même cycle → Dieckmann. ⚡ NaBH₄ : cétone → alcool, l’ester reste.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 13,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Esters : condensation de Claisen et Dieckmann (pas de fiche)<br><b>Origine :</b> Annale 2026 · Q18 (complément)</div>"
 },
@@ -3629,7 +3635,7 @@ CONTENU["chimie"] = {
 "Faux. L’iode est donneur (+M) : on aurait I⁺=C et un − sur le C voisin. Les charges sont inversées et la C=C est mal placée."
 ],
 "pieges": "⚡ Donneur (+M : doublet) → il devient +, le − va au bout de la C=C. ⚡ Attracteur (−M : C=O, SO₃H, NO₂) → l’O prend le −, le + va dans la chaîne. ⚡ Vérifie aussi la place de la nouvelle C=C.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 14,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Recueil p.07-08 · Relations de mésomérie (pas de fiche)<br><b>Origine :</b> Annale 2026 · Q7</div>"
 },
@@ -3661,7 +3667,7 @@ CONTENU["chimie"] = {
 "Faux. Le C β reçoit un CH₃ : il porte H, CH₃, propyle et CH₂–CO– : c’est un C*. Bonne réponse : H est chirale."
 ],
 "pieges": "⚡ Carbanion : le C α qui a le plus de H (ici le CH₃). ⚡ Cu → 1,4 → cétone. ⚡ R′ ajouté différent des groupes déjà sur le C β → C* → chirale.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 15,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.12-13 · Cétolisation, crotonisation, organométallique<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2025 · Q17 (3-méthylbutan-2-one, butanal et CH₃MgBr)</div>"
 },
@@ -3693,7 +3699,7 @@ CONTENU["chimie"] = {
 "Faux. Le méthanal n’ajoute qu’un C (CH₂OH). Bonne réponse : 3-méthylhexan-1-ol ; le produit dessiné a un C de trop."
 ],
 "pieges": "⚡ Ester ou lactone → 2 R′ ; nitrile → 1 R′ (cétone). ⚡ Acide + 2 R′Li → cétone ; R′MgX sur un acide → rien. ⚡ Méthanal +1 C, oxyde d’éthylène +2 C, HC(OEt)₃ ou DMF +1 C (CHO), CO₂ +1 C (COOH).",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 16,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.18-20 · Organométalliques<br><b>Origine :</b> Annale 2025 · Q16</div>"
 },
@@ -3724,7 +3730,7 @@ CONTENU["chimie"] = {
 "Faux. En milieu réducteur, les aldéhydes restent aldéhydes. Bonne réponse : éthanal et propanal."
 ],
 "pieges": "⚡ Alcène Z + diol cis → méso ; alcène E + diol cis → racémique. ⚡ Na/NH₃ → E, Lindlar → Z, sauf alcyne vrai (ni Z ni E). ⚡ Alcool secondaire → cétone ; O₃ réducteur → aldéhydes.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 17,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · QCS « phrases de cours » (pas de fiche)<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2023 · Q14 (les 5 molécules changées)</div>"
 },
@@ -3756,7 +3762,7 @@ CONTENU["chimie"] = {
 "Faux. Hydrolyse sans réducteur : coupure oxydante, on obtient des acides. Bonne réponse : de l’acide formique (méthanoïque), pas du formaldéhyde."
 ],
 "pieges": "⚡ Diels-Alder : la stéréo du diénophile est conservée (E → trans, Z → cis). ⚡ H₂/Pd-C à 25 °C : le benzène reste. ⚡ O₃ + H₂O seule → acides ; avec réducteur → aldéhydes.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 18,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Diels-Alder (pas de fiche)<br><b>Origine :</b> Annale 2019 · Q12 (complément)</div>"
 },
@@ -3788,7 +3794,7 @@ CONTENU["chimie"] = {
 "Faux. KMnO₄ dilué à froid ne touche pas un CH₃ sur un benzène. Il faut KMnO₄ concentré à chaud pour obtenir l’acide benzoïque."
 ],
 "pieges": "⚡ Claisen : la chaîne passe en ortho et s’inverse (le bout se colle au cycle). ⚡ KMnO₄ dilué froid → diol cis ; KMnO₄ concentré chaud → CH₃ du cycle en COOH.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 19,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.27 · Réarrangement de Claisen<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2024 · Q18 (chaîne but-2-ényle au lieu de la chaîne ramifiée)</div>"
 },
@@ -3820,7 +3826,7 @@ CONTENU["chimie"] = {
 "Faux. Le cycle attaque un électrophile (le carbocation) : c’est une substitution électrophile aromatique."
 ],
 "pieges": "⚡ Birch : donneur sur une C=C, attracteur sur un C sp³. ⚡ Deux attracteurs en méta → le 3ᵉ groupe en méta des deux. ⚡ Friedel-Crafts = SEAr, jamais nucléophile.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 20,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.01 · Benzène<br><b>Origine :</b> Annale 2022 · Q10</div>"
 },
@@ -3852,7 +3858,7 @@ CONTENU["chimie"] = {
 "Vrai. Diels-Alder entre le butadiène et l’acide fumarique (E) : les deux COOH restent en trans."
 ],
 "pieges": "⚡ Alcool + NaOH → rien ; il faut NaH. ⚡ NaBH₄ : C=O seulement, la C=C reste. ⚡ Peracide + cétone → ester ; le groupe le plus substitué (ou le phényle) passe sur l’O.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 21,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.21-23 · QRM enchaînements<br><b>Origine :</b> Annale 2025 · Q23</div>"
 },
@@ -3884,7 +3890,7 @@ CONTENU["chimie"] = {
 "Faux. Le réactif de Jones oxyde l’alcool secondaire (C4) en cétone, mais pas l’alcool tertiaire (C3). Bonne réponse : une monocétone."
 ],
 "pieges": "⚡ R/S : si le n° 4 est en coin plein (vers toi), inverse la réponse. ⚡ G + G′ formés à parts égales → racémique → ne dévie pas. ⚡ Peracide seul → époxyde ; Jones : alcool tertiaire → rien.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 22,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Stéréo d’une addition sur alcène (pas de fiche)<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2020 · Q18 (Br au lieu de Cl, G dessiné autrement)</div>"
 },
@@ -3916,7 +3922,7 @@ CONTENU["chimie"] = {
 "Faux. Zn/Hg/HCl enlève la cétone dès la 1ʳᵉ étape : il n’y a plus de C=O, la suite est impossible."
 ],
 "pieges": "⚡ Cycle qui perd 1 C → déshydratation, O₃ en milieu réducteur, cétolisation, crotonisation. ⚡ O₃ sans réducteur → acides : pas de cétolisation. ⚡ Zn/Hg/HCl en 1ᵉʳ détruit le C=O dont on a besoin.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 23,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Synthèse aliphatique : ozonolyse + cétolisation (pas de fiche)<br><b>Origine :</b> Annale 2020 · Q27 (complément)</div>"
 },
@@ -3948,9 +3954,41 @@ CONTENU["chimie"] = {
 "Faux. H₂SO₄ dilué met le OH sur le C le plus substitué (C du cycle) : 1-éthylcyclopentan-1-ol. Ce C porte deux branches de cycle identiques : pas de C*."
 ],
 "pieges": "⚡ Organomagnésien + aldéhyde → alcool, jamais cétone. ⚡ Alcool secondaire + KMnO₄ → cétone. ⚡ Un C de cycle dont les deux branches sont identiques : ni Z/E, ni C*.",
-"chap": "bilan2",
+"chap": "bilan",
 "n": 24,
 "corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> Complément · Question isolée (alcool, alcène, organomagnésien)<br><b>Origine :</b> Annale 2025 · Q15 (complément)</div>"
+},
+{
+"id": "bil2-25",
+"serie": 14,
+"titre": "Bilan 2 · ✨ Nouveau",
+"type": "QRM",
+"extra": "<div class=\"schema\" style=\"overflow-x:auto;text-align:center\"><svg viewBox=\"0 0 440 150\" style=\"width:528px;max-width:100%;display:block;margin:4px 0 6px 18px\"><line x1=\"20.0\" y1=\"92.0\" x2=\"39.1\" y2=\"81.0\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"39.1\" y1=\"81.0\" x2=\"39.1\" y2=\"59.0\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"39.1\" y1=\"81.0\" x2=\"58.1\" y2=\"92.0\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"57.2\" y1=\"90.4\" x2=\"71.0\" y2=\"82.4\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"59.1\" y1=\"93.6\" x2=\"72.9\" y2=\"85.6\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"58.1\" y1=\"92.0\" x2=\"58.1\" y2=\"104.0\" stroke=\"#111\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><text x=\"77.2\" y=\"85.0\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">O</text><text x=\"58.1\" y=\"114.0\" font-size=\"11\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">H</text><text x=\"45\" y=\"140\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">F</text><line x1=\"110\" y1=\"92\" x2=\"264\" y2=\"92\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M270,92 l-8,-3.5 l0,7z\" fill=\"#111\"/><text x=\"190.0\" y=\"86\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">Ph₃P⁺–CH⁻–CN</text><text x=\"283\" y=\"97\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">G</text><line x1=\"298\" y1=\"92\" x2=\"404\" y2=\"92\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M410,92 l-8,-3.5 l0,7z\" fill=\"#111\"/><text x=\"354.0\" y=\"86\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">1) LiAlH₄</text><text x=\"354.0\" y=\"107\" font-size=\"10\" font-weight=\"400\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">2) H₃O⁺</text><text x=\"423\" y=\"97\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\" font-family=\"Arial,Liberation Sans,sans-serif\" fill=\"#111\">H</text></svg></div>",
+"enonce": "Parmi les propositions suivantes.",
+"items": [
+"La formation de l’ylure se fait en milieu basique",
+"Le composé G est le résultat d’une réaction d’Horner-Emmons",
+"Le composé G est un mélange d’oléfines de stéréochimie Z et E",
+"Dans G, la double liaison C=C est conjuguée avec la triple liaison C≡N",
+"La molécule H présente une fonction amide."
+],
+"rep": "ACD",
+"methode": [
+"Je repère la famille avec la fiche « Reconnaître la famille d’une question ».",
+"J’applique les réactifs un par un en dessinant chaque intermédiaire.",
+"Je tranche chaque item avec la règle de la fiche ; si un item est faux, je cherche la bonne réponse."
+],
+"expl": [
+"Vrai. L’ylure se forme en arrachant un H au sel de phosphonium Ph₃P⁺–CH₂–CN : il faut une base.",
+"Faux. Le réactif est un ylure de phosphonium (Ph₃P⁺–C⁻) : c’est une réaction de Wittig. Horner-Emmons utilise un phosphonate (EtO)₂P(O)–CH⁻–CN.",
+"Vrai. G = (CH₃)₂CH–CH=CH–CN : un C de la C=C porte H et l’isopropyle, l’autre H et CN. Chaque C porte deux groupes différents : mélange Z et E.",
+"Vrai. Le C≡N est collé à la C=C : les deux sont conjugués, G présente une forme mésomère (le N prend le −).",
+"Faux. LiAlH₄ réduit le C≡N en CH₂–NH₂ : il n’y a pas de C=O à côté du N. Bonne réponse : H présente une fonction amine primaire."
+],
+"pieges": "⚡ Ylure à CN (ou à C=O) = ylure stabilisé → réagit sur les aldéhydes → G = C=C–CN. ⚡ CN collé à une C=C → conjugaison → forme mésomère. ⚡ LiAlH₄ : nitrile → amine primaire CH₂NH₂ ; amide = N collé à un C=O.",
+"chap": "bilan",
+"n": 25,
+"corrExtra": "<div class=\"box\" style=\"border-left:4px solid #e8590c;background:#fff7e6;margin-bottom:8px\"><b>Famille :</b> p.15-16 · Wittig<br><b>Origine :</b> Nouvelle, sur le modèle de l’annale 2025 · Q19 (2-méthylpropanal, ylure à nitrile, en QRM)</div>"
 },
 {
 "id": "bil-1",
@@ -9735,8 +9773,10 @@ CONTENU["biophysique-milieu-interieur"].qcm.push(...[
 }
 ]);
 CONTENU["biophysique-milieu-interieur"].serieNoms = Object.assign({}, CONTENU["biophysique-milieu-interieur"].serieNoms, {"cin-3":"Hémodialyse"});
-CONTENU["chimie"].serieBilan = ["bilan-13","bilan2-14"];
-CONTENU["chimie"].serieInfo = {"bilan2-14":"<div class=\"bilaninfo\" style=\"border-color:#7B3FA0;background:#f6effa\"><b class=\"t\" style=\"color:#7B3FA0\">★ Série bilan 2</b> · 24 questions, une par famille, y compris les familles hors recueil : 15 tombées aux annales (📜 Annale) et 9 nouvelles calquées sur une annale (✨ Nouveau). La famille et l’origine s’affichent dans la correction.<div class=\"chs\"><span>p.1 Benzène</span><span>p.2-3 Malonique</span><span>p.4-5 Acidité</span><span>p.6 Halogénure + NaOH</span><span>p.7-8 Mésomérie (recueil)</span><span>p.9-11 Robinson</span><span>p.12-13 Cétolisation</span><span>p.14 Alcyne</span><span>p.15-16 Wittig</span><span>p.17 Carte d’identité Q6 et Q7</span><span>p.18-20 Organométalliques</span><span>p.21-23 Enchaînements</span><span>p.24-26 Synthèse aromatique</span><span>p.27 Claisen</span><span>p.28 Alcène</span><span>Effets inductifs et mésomères</span><span>Claisen et Dieckmann (esters)</span><span>Ozonolyse + cétolisation</span><span>Diels-Alder</span><span>Stéréo d’une addition</span><span>QCS phrases de cours</span><span>SE en série</span><span>Question isolée</span></div></div>","bilan-13": "<div class=\"bilaninfo\"><b class=\"t\">★ Série bilan</b> · 22 questions mélangées, sans indication de chapitre : 14 tombées aux annales (📜 Annale) et 8 nouvelles sur le même modèle (✨ Nouveau). Le chapitre et l’origine s’affichent dans la correction.<div class=\"chs\"><span>p.1 · Benzène</span><span>p.2-3 · Synthèse malonique</span><span>p.4-5 · Classement par acidité</span><span>p.6 · Halogénure + NaOH</span><span>p.9-11 · Annélation de Robinson</span><span>p.12-13 · Cétolisation, crotonisation, organométallique</span><span>p.14 · Chaîne sur un alcyne</span><span>p.15-16 · Wittig</span><span>p.17 · Carte d’identité</span><span>p.24-26 · Quels réactifs ?</span><span>p.27 · Claisen</span><span>p.28 · Alcène et 5 traitements</span></div></div>"};
+CONTENU["chimie"].serieBilan = ["bilan-13","bilan-14"];
+CONTENU["chimie"].serieCouleur = {"bilan-13":"#D9480F","bilan-14":"#7B3FA0"};
+CONTENU["chimie"].serieDesc = {"bilan-13":"14 annales + 8 nouvelles · les 12 fiches du recueil, sans indication de chapitre.","bilan-14":"15 annales + 10 nouvelles · une question par famille, y compris les familles hors recueil."};
+CONTENU["chimie"].serieInfo = {"bilan-14":"<div class=\"bilaninfo\" style=\"border-color:#7B3FA0;background:#f6effa\"><b class=\"t\" style=\"color:#7B3FA0\">★ Série 2</b> · 25 questions, au moins une par famille, y compris les familles hors recueil : 15 tombées aux annales (📜 Annale) et 10 nouvelles calquées sur une annale (✨ Nouveau). La famille et l’origine s’affichent dans la correction.<div class=\"chs\"><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.1 Benzène</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.2-3 Malonique</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.4-5 Acidité</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.6 Halogénure + NaOH</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.7-8 Mésomérie (recueil)</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.9-11 Robinson</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.12-13 Cétolisation</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.14 Alcyne</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.15-16 Wittig</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.17 Carte d’identité Q6 et Q7</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.18-20 Organométalliques</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.21-23 Enchaînements</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.24-26 Synthèse aromatique</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.27 Claisen</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">p.28 Alcène</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Effets inductifs et mésomères</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Claisen et Dieckmann (esters)</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Ozonolyse + cétolisation</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Diels-Alder</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Stéréo d’une addition</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">QCS phrases de cours</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">SE en série</span><span style=\"border-color:#c9a3dd;color:#5b2a78\">Question isolée</span></div></div>","bilan-13": "<div class=\"bilaninfo\"><b class=\"t\">★ Série 1</b> · 22 questions mélangées, sans indication de chapitre : 14 tombées aux annales (📜 Annale) et 8 nouvelles sur le même modèle (✨ Nouveau). Le chapitre et l’origine s’affichent dans la correction.<div class=\"chs\"><span>p.1 · Benzène</span><span>p.2-3 · Synthèse malonique</span><span>p.4-5 · Classement par acidité</span><span>p.6 · Halogénure + NaOH</span><span>p.9-11 · Annélation de Robinson</span><span>p.12-13 · Cétolisation, crotonisation, organométallique</span><span>p.14 · Chaîne sur un alcyne</span><span>p.15-16 · Wittig</span><span>p.17 · Carte d’identité</span><span>p.24-26 · Quels réactifs ?</span><span>p.27 · Claisen</span><span>p.28 · Alcène et 5 traitements</span></div></div>"};
 
 /* =====================================================================
    4. MOTEUR
@@ -9870,7 +9910,7 @@ function docHTML(d){
     <span class="ic">${/\.png$/i.test(d.fichier) ? "IMG" : "PDF"}</span><span><b>${esc(d.titre)}</b><small>${esc(d.desc||"")}</small></span></a>`;
 }
 /* ---------- rubrique M'entraîner ---------- */
-function seriesOf(c){ return [...new Set(c.qcm.filter(inChap).map(q=>q.serie).filter(Boolean))].sort((a,b) => b - a); } /* la série la plus récente en premier */
+function seriesOf(c){ return [...new Set(c.qcm.filter(inChap).map(q=>q.serie).filter(Boolean))].sort((a,b) => state.chap==="bilan" ? a - b : b - a); } /* la série la plus récente en premier (séries bilan : dans l’ordre) */
 function trainPool(c){
   const all = c.qcm.filter(inChap), ss = seriesOf(c);
   if (!ss.length) return all;
@@ -9878,6 +9918,25 @@ function trainPool(c){
   return all.filter(q => q.serie === +state.serie);
 }
 function renderTrain(c, panel){
+  /* Séries bilan : d’abord une page de choix, puis la série choisie comme une page à part */
+  const isPicker = (c.serieBilan||[]).some(k => k.startsWith(state.chap+"-")) && seriesOf(c).length > 1;
+  if (isPicker && !state.bilanPick){
+    const ss0 = seriesOf(c);
+    panel.innerHTML = `<div class="bpick-intro">Choisis une série : elle s’ouvre sur sa propre page.</div>` + ss0.map(n => {
+      const key = state.chap+"-"+n, col = (c.serieCouleur||{})[key] || "#1B6577";
+      const qn = c.qcm.filter(q => inChap(q) && q.serie === n);
+      const ok = qn.filter(q => results[q.id] === "ok").length, ko = qn.filter(q => results[q.id] === "ko").length;
+      const d = (c.serieDesc||{})[key] || "";
+      return `<button class="bpick" data-pick="${n}" style="--bc:${col}">
+        <span class="bp-top"><b>${(c.serieNoms && c.serieNoms[key]) || ("Série "+n)}</b><span class="bp-arrow">→</span></span>
+        <span class="bp-desc">${d}</span>
+        <span class="bp-bar"><i style="width:${qn.length?100*ok/qn.length:0}%"></i><i class="ko" style="width:${qn.length?100*ko/qn.length:0}%"></i></span>
+        <span class="bp-stat">${qn.length} QCM · ${ok} réussi${ok>1?"s":""} · ${ko} à refaire</span></button>`;
+    }).join("");
+    panel.querySelectorAll(".bpick").forEach(b => b.onclick = () => { state.bilanPick = +b.dataset.pick; state.serie = +b.dataset.pick; renderCourse(); window.scrollTo(0,0); });
+    return;
+  }
+  if (isPicker) state.serie = state.bilanPick;
   const pdfs = c.entrainement.filter(inChap);
   const pool = trainPool(c);
   const ss = seriesOf(c);
@@ -9887,7 +9946,8 @@ function renderTrain(c, panel){
   const pct = n => pool.length ? (100*n/pool.length) : 0;
   const chip = (key,val,label) => `<button class="chip ${state[key]===val?"on":""}" data-k="${key}" data-v="${val}">${label}</button>`;
 
-  const tabsSerie = ss.length > 1 ? `<div class="serietabs">${ss.map(n => {
+  const bkey = state.chap+"-"+state.serie, bcol = (c.serieCouleur||{})[bkey] || "#1B6577";
+  const tabsSerie = isPicker ? `<button class="bback" id="bilanBack">← Toutes les séries bilan</button><div class="bhead" style="--bc:${bcol}"><b>${(c.serieNoms && c.serieNoms[bkey]) || ("Série "+state.serie)}</b></div>` : ss.length > 1 ? `<div class="serietabs">${ss.map(n => {
       const qn = c.qcm.filter(q => inChap(q) && q.serie === n);
       const ok = qn.filter(q => results[q.id] === "ok").length;
       return `<button class="stab ${+state.serie===n?"on":""} ${(c.serieBilan||[]).includes(state.chap+"-"+n)?"bilan":""}" data-serie="${n}"><b>${(c.serieNoms && c.serieNoms[state.chap+"-"+n]) || ("Série "+n)}</b><small>${qn.length} QCM · ${ok} réussi${ok>1?"s":""}</small></button>`;
@@ -9906,6 +9966,7 @@ function renderTrain(c, panel){
     <div id="qList">${qs.map(qHTML).join("") || `<div class="empty">Pas encore de QCM pour ce cours.</div>`}</div>`;
 
   panel.querySelectorAll(".stab").forEach(b => b.onclick = () => { state.serie = +b.dataset.serie; renderCourse(); });
+  const bb = panel.querySelector("#bilanBack"); if (bb) bb.onclick = () => { state.bilanPick = null; renderCourse(); window.scrollTo(0,0); };
   panel.querySelectorAll(".qtools .chip").forEach(b => b.onclick = () => { state[b.dataset.k] = b.dataset.v; renderCourse(); });
   panel.querySelector("#resetAll").onclick = () => {
     if (!confirm("Effacer la progression des QCM affichés ?")) return;
@@ -10030,7 +10091,7 @@ function route(){
   const [id, chap, tab] = decodeURIComponent(currentHash.replace(/^#/, "")).split("/");
   const c = id ? CONTENU[id] : null;
   if (id && findMat(id) && c && chap && c.chapitres.some(x => x.id === chap)){
-    if (state.course !== id || state.chap !== chap) state.serie = null; /* on rouvre sur la dernière série */
+    if (state.course !== id || state.chap !== chap){ state.serie = null; state.bilanPick = null; } /* on rouvre sur la dernière série */
     state.course = id; state.chap = chap;
     state.tab = tab === "train" || !tab ? "train" : "docs";
     show("viewCourse"); renderCourse();
